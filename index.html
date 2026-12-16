@@ -56,7 +56,10 @@ main{flex:1;min-height:0;display:flex}
 .view{flex:1;min-height:0}
 
 /* Caja */
-.caja{display:flex;height:100%;padding:4px max(12px,calc(2.4vw - 4px)) 20px}.caja .prods{flex:1}
+.caja{display:flex;flex-direction:column;height:100%;padding:4px max(12px,calc(2.4vw - 4px)) 20px}.caja .prods{flex:1}
+.paso{display:flex;align-items:center;gap:12px;margin:0;font:600 20px/1.3 Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);padding:6px 4px 14px}
+.paso b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--aci);display:grid;place-items:center;font-size:17px;font-weight:700}
+.paso strong{color:var(--ac)}
 .prods{overflow:auto;display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;align-content:start;padding:4px 4px 8px}
 .prod{position:relative;display:flex;flex-direction:column;padding:0;background:var(--pn);border-radius:22px;box-shadow:var(--sh);text-align:left;overflow:hidden;outline:3px solid transparent;outline-offset:-3px;transition:transform .12s,outline-color .15s}
 .prod .pic{flex:none;aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c) 26%,var(--pn)),color-mix(in srgb,var(--c) 10%,var(--pn)) 72%)}
@@ -272,6 +275,7 @@ table.reg{width:100%;border-collapse:collapse;font-size:15px}
 <main>
  <section class="view" id="v-caja">
   <div class="caja">
+   <h2 class="paso" id="paso"></h2>
    <div class="prods" id="prods"></div>
    <div class="vfpie"><button class="vfbtn" data-v="vf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>VERI*FACTU</button></div>
   </div>
@@ -424,6 +428,7 @@ function badge(pid,anim){
 function rTicket(){
  const t=totales(S.cart),u=S.cart.reduce((a,l)=>a+l.cant,0),b=$('cobrar');
  const bo=$('borrar');bo.disabled=!u;if(!u)desarmar();
+ $('paso').innerHTML=u?'<b>2</b><span>Pulsa <strong>Cobrar</strong> cuando termines</span>':'<b>1</b><span>Selecciona los productos</span>';
  b.disabled=!u;b.classList.toggle('vac',!u);b.innerHTML=u?`<span>Cobrar</span><b>${f(t.total)}</b>`:'Cobrar';
  if(M&&M.met)rCobro()}
 let armT=null,armB=null;
